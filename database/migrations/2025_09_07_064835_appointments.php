@@ -11,11 +11,14 @@ return new class extends Migration
     {
          Schema::create('appointments', function (Blueprint $table){
             $table->id();
+
             $table->unsignedInteger('doctor_id');
             $table->unsignedBigInteger('patient_id');
+
             $table->date('appointmentDate');
             $table->string('status');
             $table->timestamps();
+
 
             $table->foreign('doctor_id')
             ->references('id')->on('doctors')
